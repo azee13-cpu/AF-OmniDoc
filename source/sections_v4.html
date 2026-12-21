@@ -1,0 +1,184 @@
+<!-- PAGES -->
+<section id="pages">
+  <div class="drop" id="pgdrop">Drop PDFs or images here, or click to choose · add as many as you like<input type="file" id="pgfile" multiple accept="application/pdf,image/*" hidden></div>
+  <div class="row" style="margin-top:12px">
+    <button class="btn sec" id="pg_all">Select all</button><button class="btn sec" id="pg_none">Select none</button>
+    <button class="btn sec" id="pg_rotL">↺ Rotate selected</button><button class="btn sec" id="pg_rotR">↻ Rotate selected</button>
+    <button class="btn sec" id="pg_del">Delete selected</button><button class="btn sec" id="pg_clear">Clear all</button>
+  </div>
+  <div class="pgcols">
+    <fieldset><legend>Save</legend>
+      <div class="opts" style="margin:6px 0"><label>File name <input id="pg_name" value="document" style="width:160px"></label></div>
+      <div class="row">
+        <button class="btn" id="pg_merge">Save all as one PDF</button>
+        <button class="btn sec" id="pg_extract">Save selected pages</button>
+        <button class="btn sec" id="pg_split">Split into single pages</button>
+      </div>
+      <div class="row" style="margin-top:8px">
+        <input id="pg_rangestr" placeholder="e.g. 1-3, 4-6, 7-end" style="width:190px"><button class="btn sec" id="pg_ranges">Split by ranges</button>
+      </div>
+      <div class="row" style="margin-top:8px">
+        <select id="pg_imgfmt"><option value="image/jpeg">JPG</option><option value="image/png">PNG</option></select>
+        <select id="pg_imgdpi"><option value="96">96 dpi</option><option value="150" selected>150 dpi</option><option value="200">200 dpi</option><option value="300">300 dpi</option></select>
+        <button class="btn sec" id="pg_img">Export pages as images</button>
+      </div>
+    </fieldset>
+    <fieldset><legend>Compress</legend>
+      <div class="opts" style="margin:6px 0">
+        <label>Method <select id="pg_cmode"><option value="shrink">Shrink photos inside (keeps text)</option><option value="flatten">Flatten pages to images (smallest)</option></select></label>
+        <label>Max photo size <select id="pg_cedge"><option value="2400">2400 px</option><option value="1800" selected>1800 px</option><option value="1200">1200 px</option><option value="900">900 px</option></select></label>
+        <label style="display:none">Resolution <select id="pg_cdpi"><option value="150">150 dpi</option><option value="110" selected>110 dpi</option><option value="96">96 dpi</option><option value="72">72 dpi</option></select></label>
+        <label>Quality <input type="range" id="pg_cq" min="40" max="95" value="70"> <span id="pg_cqv">70</span></label>
+      </div>
+      <button class="btn" id="pg_compress">Save compressed PDF</button>
+    </fieldset>
+    <fieldset><legend>Images as pages</legend>
+      <div class="opts" style="margin:6px 0">
+        <label>Page size <select id="pg_isize"><option value="a4auto">A4, turned to fit</option><option value="a4">A4 portrait</option><option value="fit">Same as image</option></select></label>
+        <label>Margin <select id="pg_imargin"><option value="0">None</option><option value="10" selected>10 mm</option><option value="20">20 mm</option></select></label>
+      </div>
+    </fieldset>
+  </div>
+  <div class="stats" id="pgstats"></div>
+  <div class="thumbs" id="pggrid"></div>
+</section>
+
+<!-- EDIT & SIGN -->
+<section id="edit">
+  <div class="drop" id="eddrop">Drop a PDF, scan or photo to edit, fill in or sign<input type="file" id="edfile" accept="application/pdf,image/*" hidden></div>
+  <div class="ws" id="edbar" hidden>
+    <div class="wtop">
+      <button class="btn sec mini" id="ed_open" title="Open another file">Open…</button>
+      <button class="btn sec mini" id="ed_close">Close</button>
+      <span class="sep"></span>
+      <button class="btn sec mini" id="ed_undo" title="Undo (Ctrl/⌘+Z)" disabled>↶ Undo</button>
+      <button class="btn sec mini" id="ed_redo" title="Redo (Ctrl/⌘+Shift+Z)" disabled>↷ Redo</button>
+      <span class="sep"></span>
+      <button class="btn mini" id="ed_save" title="Save (Ctrl/⌘+S)">Save…</button>
+      <span class="dirty" id="ed_dirty" hidden>● Unsaved changes</span>
+      <span class="grow"></span>
+      <label class="mini"><input type="checkbox" id="ed_guides" checked> Show guides</label>
+      <span class="stats" id="ed_stats"></span>
+    </div>
+    <div class="wmain">
+      <div class="wtools" id="ed_tools">
+        <div class="tg">Navigate</div>
+        <button data-tool="select" class="on" title="Select and move (V)">⬚ Select</button>
+        <button data-tool="hand" title="Hand: drag to move around (H)">✋ Hand</button>
+        <div class="tg">Text</div>
+        <button data-tool="tedit" title="Edit existing text (E)">✎ Edit text</button>
+        <button data-tool="text" title="Add new text (T)">T Add text</button>
+        <button data-tool="highlight" title="Highlight: click a line or drag an area">▮ Highlight</button>
+        <button data-tool="underline" title="Underline: click a line">U̲ Underline</button>
+        <button data-tool="strike" title="Strikethrough: click a line">S̶ Strike</button>
+        <div class="tg">Shapes</div>
+        <button data-tool="line" title="Line">╱ Line</button>
+        <button data-tool="arrow" title="Arrow">➚ Arrow</button>
+        <button data-tool="rect" title="Rectangle (hold Shift for a square)">▭ Rectangle</button>
+        <button data-tool="rrect" title="Rounded rectangle">▢ Rounded</button>
+        <button data-tool="ellipse" title="Ellipse (hold Shift for a circle)">◯ Ellipse</button>
+        <button data-tool="pen" title="Freehand drawing">✐ Draw</button>
+        <div class="tg">Remove</div>
+        <button data-tool="eraser" title="Eraser: removes your own marks, never the document">⌫ Eraser</button>
+        <button data-tool="erase" title="White-out box">▭ White-out</button>
+        <button data-tool="brush" title="White-out brush">● White-out brush</button>
+        <button data-tool="redact" title="Permanent redaction">■ Redact</button>
+        <div class="tg">Insert</div>
+        <button id="ed_img" title="Insert an image">🖼 Image…</button><input type="file" id="ed_imgfile" accept="image/*" hidden>
+        <button id="ed_sig" title="Insert a signature">✍ Signature…</button>
+      </div>
+      <div class="edpages" id="edpages"></div>
+      <aside class="wprops" id="ed_props">
+        <div class="tool-now" id="ed_toolname">Select</div>
+        <div class="pp" data-for="text">
+          <div class="ph">Text</div>
+          <label>Font <select id="ed_font"><option value="Helvetica">Sans (Arial / Helvetica)</option><option value="TimesRoman">Serif (Times)</option><option value="Courier">Mono (Courier)</option></select></label>
+          <div class="row tight"><button class="btn sec mini tog" id="ed_bold" title="Bold"><b>B</b></button><button class="btn sec mini tog" id="ed_italic" title="Italic"><i>I</i></button></div>
+          <label>Size
+            <span class="row tight"><button class="btn sec mini" id="ed_fdec">−</button><input type="number" id="ed_fsize" value="11" min="1" max="400" step="0.5" style="width:64px"><button class="btn sec mini" id="ed_finc">+</button>
+            <select id="ed_fsizes"><option value="">pick</option><option>6</option><option>8</option><option>9</option><option>10</option><option>11</option><option>12</option><option>14</option><option>16</option><option>18</option><option>20</option><option>24</option><option>28</option><option>32</option><option>36</option><option>48</option><option>72</option></select></span>
+            <input type="range" id="ed_fsizer" min="4" max="96" step="0.5" value="11"></label>
+          <label>Colour <input type="color" id="ed_tcol" value="#000000"></label>
+        </div>
+        <div class="pp" data-for="shape">
+          <div class="ph">Shape</div>
+          <label>Line colour <input type="color" id="ed_scol" value="#d0021b"></label>
+          <label>Fill <span class="row tight"><input type="checkbox" id="ed_sfillon"> <input type="color" id="ed_sfill" value="#ffe08a"></span></label>
+          <label>Thickness <span class="row tight"><input type="range" id="ed_slw" min="0.5" max="12" step="0.5" value="2"> <span id="ed_slwv">2</span> pt</span></label>
+          <label>Opacity <span class="row tight"><input type="range" id="ed_sop" min="10" max="100" step="5" value="100"> <span id="ed_sopv">100</span>%</span></label>
+        </div>
+        <div class="pp" data-for="mark">
+          <div class="ph">Highlight / lines</div>
+          <label>Highlight colour <input type="color" id="ed_hcol" value="#ffe14d"></label>
+          <label>Line colour <input type="color" id="ed_ucol" value="#d0021b"></label>
+        </div>
+        <div class="pp" data-for="white">
+          <div class="ph">White-out</div>
+          <label>Colour <span class="row tight"><input type="color" id="ed_ecol" value="#ffffff"> <button class="btn sec mini" data-tool="pick">Pick from page</button></span></label>
+          <label>Brush size <input type="range" id="ed_bsize" min="4" max="60" value="16"></label>
+          <label class="chk"><input type="checkbox" id="ed_eflat" checked> Also remove what's underneath (page becomes an image)</label>
+        </div>
+        <div class="pp" data-for="page">
+          <div class="ph">Document</div>
+          <label class="chk"><input type="checkbox" id="ed_wm"> Remove layer watermarks on save</label>
+        </div>
+        <div class="pp help" id="ed_help"></div>
+        <aside class="edform" id="edform" hidden></aside>
+      </aside>
+    </div>
+    <div class="wbot">
+      <button class="btn sec mini" id="ed_prev">◀</button><span id="ed_pageinfo">Page 1 of 1</span><button class="btn sec mini" id="ed_next">▶</button>
+      <span class="sep"></span>
+      <button class="btn sec mini" id="ed_zout">−</button><span id="ed_zoomv">100%</span><button class="btn sec mini" id="ed_zin">+</button>
+      <button class="btn sec mini" id="ed_fitw">Fit width</button><button class="btn sec mini" id="ed_fitp">Fit page</button>
+      <button class="btn sec mini" id="ed_full">⛶ Full screen</button>
+    </div>
+  </div>
+</section>
+<dialog id="savedlg">
+  <h3>Save PDF</h3>
+  <div class="opts" style="flex-direction:column;align-items:flex-start">
+    <label>File name <input id="sv_name" style="width:320px"> <span class="stats">.pdf</span></label>
+    <label><input type="radio" name="sv_kind" value="edit" checked> Editable PDF (text stays selectable; pages with redaction or white-out become images)</label>
+    <label><input type="radio" name="sv_kind" value="flat"> Flattened PDF (every page becomes an image; nothing can be edited or copied)</label>
+  </div>
+  <div class="checks" id="sv_checks"></div>
+  <div class="row" style="margin-top:12px"><button class="btn" id="sv_go">Save</button><button class="btn sec" id="sv_cancel">Cancel</button><span class="stats" id="sv_where"></span></div>
+</dialog>
+<dialog id="sigdlg">
+  <h3>Signature</h3>
+  <p class="stats">Draw with mouse, trackpad or pen, or type your name.</p>
+  <canvas id="sigpad" width="900" height="300"></canvas>
+  <div class="opts">
+    <label>Type instead <input id="sig_text" placeholder="Your name" style="width:180px"></label>
+    <label>Style <select id="sig_font"><option value="'Snell Roundhand','Segoe Script','Brush Script MT',cursive">Script</option><option value="'Brush Script MT','Segoe Script',cursive">Brush</option><option value="'Bradley Hand','Ink Free','Segoe Print',cursive">Handwritten</option></select></label>
+    <label>Ink <select id="sig_ink"><option value="#111111">Black</option><option value="#1a3d8f">Blue</option></select></label>
+    <label><input type="checkbox" id="sig_remember"> Remember on this computer</label>
+  </div>
+  <div id="sig_saved" class="row" hidden><img id="sig_savedimg" alt="saved signature"><button class="btn sec" id="sig_usesaved">Use saved</button><button class="btn sec" id="sig_forget">Forget saved</button></div>
+  <div class="row" style="margin-top:12px"><button class="btn" id="sig_use">Place on page</button><button class="btn sec" id="sig_clear">Clear</button><button class="btn sec" id="sig_cancel">Cancel</button></div>
+</dialog>
+
+<!-- OCR -->
+<section id="ocr">
+  <div class="drop" id="ocrdrop">Drop scanned PDFs, ordinary PDFs or photos of documents<input type="file" id="ocrfile" multiple accept="application/pdf,image/*" hidden></div>
+  <div class="opts">
+    <label>Mode <select id="ocr_mode"><option value="auto">Auto: use the PDF's own text, OCR pages without any</option><option value="always">OCR every page</option></select></label>
+  </div>
+  <div class="row">
+    <button class="btn" id="ocr_go" disabled>Read text</button>
+    <span class="stats">Save as:</span>
+    <button class="btn sec" id="ocr_docxl" disabled>Word, keep layout (.docx)</button>
+    <button class="btn sec" id="ocr_docx" disabled>Word, text only (.docx)</button>
+    <button class="btn sec" id="ocr_pdf" disabled>Searchable PDF</button>
+    <button class="btn sec" id="ocr_txt" disabled>Text (.txt)</button>
+    <button class="btn sec" id="ocr_send" disabled>Send to Text tab</button>
+    <button class="btn sec" id="ocr_clear">Clear</button>
+  </div>
+  <div class="progress"><div id="ocr_bar"></div></div>
+  <div class="stats" id="ocr_stats"></div>
+  <div class="files" id="ocr_list"></div>
+  <label class="h" style="margin-top:16px">Text found</label>
+  <textarea id="ocr_out" readonly placeholder="Text appears here after “Read text”."></textarea>
+  <div class="note">English only. The first OCR run takes a few seconds to start the engine. “Keep layout” puts every line of text exactly where it was, in the same font, size and colour, and places lines, logos, tables and shading as one picture behind the text. The text is editable, but it won't re-wrap, and the graphics can't be edited. For a fully re-flowing Word file, open the PDF in Microsoft Word itself. “Text only” gives plain paragraphs. Scanned pages are always plain paragraphs.</div>
+</section>

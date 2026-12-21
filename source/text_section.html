@@ -1,0 +1,18 @@
+<section id="text" class="on">
+  <div class="grid">
+    <div><label class="h">Your text</label><textarea id="tin" placeholder="Paste text here. Changes are suggested below; nothing is applied until you say so."></textarea></div>
+    <div><label class="h">Result (only ticked changes applied)</label><textarea id="tout" readonly></textarea></div>
+  </div>
+  <div class="legend" id="legend"></div>
+  <div class="row" style="margin-top:10px">
+    <button class="btn sec" id="tall">Accept all</button>
+    <button class="btn sec" id="tnone">Reject all</button>
+    <button class="btn" id="tcopy">Copy result</button>
+    <button class="btn sec" id="tdl">Download .txt</button>
+    <button class="btn sec" id="tclr">Clear</button>
+  </div>
+  <div class="stats" id="tstats"></div>
+  <label class="h" style="margin-top:18px">Review: click any highlight to accept or reject it · hover for details</label>
+  <div class="review" id="review">Paste some text above.</div>
+  <div class="note">Rewrites are word-for-word swaps for plainer equivalents with the same meaning (e.g. "utilise" → "use", "in order to" → "to"). Anything that would need a judgement call is only <b>flagged</b> for you to rewrite. This makes text read less like a chatbot; it does not make it undetectable.</div>
+</section>

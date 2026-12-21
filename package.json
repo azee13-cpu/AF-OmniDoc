@@ -1,0 +1,13 @@
+{
+  "name": "af-omnidoc",
+  "private": true,
+  "version": "4.2.0",
+  "scripts": {
+    "tauri": "tauri",
+    "build": "tauri build",
+    "dev": "tauri dev"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2"
+  }
+}
