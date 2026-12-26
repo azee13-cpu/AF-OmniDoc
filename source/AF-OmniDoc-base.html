@@ -6,11 +6,14 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src blob: data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
 <title>AF OmniDoc</title>
 <style>
-:root{--bg:#0f1115;--panel:#171a21;--line:#2a2f3a;--txt:#e6e8ec;--mut:#8b93a3;--acc:#4f9dff;--ok:#3ecf8e;--warn:#f5b84a;--bad:#ff6b6b}
+:root{--bg:#f3f6fc;--panel:#ffffff;--line:#d5dded;--txt:#0b1530;--mut:#586685;--acc:#0b5fd8;--ok:#0e8a58;--warn:#a85f00;--bad:#c62f2f;--inset:#eef3fb;--btn2:#e3eaf6;--navy:#001a4d}
 *{box-sizing:border-box}
 body{margin:0;font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--txt)}
-header{display:flex;align-items:center;justify-content:space-between;padding:14px 22px;border-bottom:1px solid var(--line);gap:10px;flex-wrap:wrap}
-header h1{font-size:17px;margin:0;font-weight:650}
+header{display:flex;align-items:center;justify-content:space-between;padding:10px 22px;border-bottom:1px solid var(--line);background:var(--panel);gap:10px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px;cursor:pointer}.brand .mark{height:46px;width:auto;display:block}
+.brand .tag1{font-size:12px;color:var(--mut);letter-spacing:.02em;margin-top:1px}
+header h1 .n1,header h1 .n2{color:var(--navy)}header h1 .n3{color:var(--acc)}header h1{font-size:22px;font-weight:800;letter-spacing:-.01em;line-height:1.1}header h1 small{font-size:11px;font-weight:500}
+header h1{margin:0}
 header h1 small{color:var(--mut);font-weight:400;font-size:12px;margin-left:6px}
 .badge{font-size:12px;color:var(--ok);border:1px solid var(--ok);border-radius:99px;padding:3px 10px}
 nav{display:flex;gap:4px;padding:12px 22px 0}
@@ -21,45 +24,45 @@ section{display:none;background:var(--panel);border:1px solid var(--line);border
 section.on{display:block}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 @media(max-width:860px){.grid{grid-template-columns:1fr}}
-textarea{width:100%;min-height:300px;background:#0c0e12;color:var(--txt);border:1px solid var(--line);border-radius:8px;padding:12px;font:14px/1.55 ui-monospace,Consolas,monospace;resize:vertical}
+textarea{width:100%;min-height:300px;background:var(--inset);color:var(--txt);border:1px solid var(--line);border-radius:8px;padding:12px;font:14px/1.55 ui-monospace,Consolas,monospace;resize:vertical}
 label.h{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--mut);margin:0 0 6px}
 .opts{display:flex;flex-wrap:wrap;gap:8px 18px;margin:14px 0}
 .opts label{display:flex;gap:6px;align-items:center;cursor:pointer;font-size:14px}
 fieldset{border:1px solid var(--line);border-radius:8px;padding:6px 14px 10px;margin:12px 0}
 legend{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--mut);padding:0 6px}
 .btn{background:var(--acc);color:#fff;border:0;border-radius:8px;padding:9px 16px;font:inherit;font-weight:600;cursor:pointer}
-.btn.sec{background:#262b36;color:var(--txt)}
+.btn.sec{background:var(--btn2);color:var(--txt)}
 .btn:disabled{opacity:.4;cursor:default}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .stats{font-size:13px;color:var(--mut);margin-top:6px}
 .stats b{color:var(--txt)}
-.flags{margin-top:14px;background:#0c0e12;border:1px solid var(--line);border-radius:8px;padding:12px;max-height:340px;overflow:auto;white-space:pre-wrap;font-size:14px}
-mark{background:rgba(245,184,74,.25);color:var(--warn);border-radius:3px;padding:0 2px}
+.flags{margin-top:14px;background:var(--inset);border:1px solid var(--line);border-radius:8px;padding:12px;max-height:340px;overflow:auto;white-space:pre-wrap;font-size:14px}
+mark{background:rgba(245,184,74,.35);color:var(--warn);border-radius:3px;padding:0 2px}
 .drop{border:2px dashed var(--line);border-radius:10px;padding:28px;text-align:center;color:var(--mut);cursor:pointer;transition:.15s}
 .drop.over{border-color:var(--acc);color:var(--txt)}
 .files{margin-top:16px;display:flex;flex-direction:column;gap:10px}
 .file{display:grid;grid-template-columns:64px 1fr auto;gap:14px;align-items:start;border:1px solid var(--line);border-radius:8px;padding:10px}
 .file img{width:64px;height:64px;object-fit:cover;border-radius:6px;background:#000}
-.file .ico{width:64px;height:64px;border-radius:6px;background:#262b36;display:grid;place-items:center;font-weight:700;font-size:12px;color:var(--mut);text-transform:uppercase}
+.file .ico{width:64px;height:64px;border-radius:6px;background:var(--btn2);display:grid;place-items:center;font-weight:700;font-size:12px;color:var(--mut);text-transform:uppercase}
 .file .nm{font-weight:600;word-break:break-all}
 .file ul{margin:6px 0 0;padding-left:18px;font-size:13px;color:var(--mut)}
-.tag{display:inline-block;font-size:12px;border-radius:5px;padding:1px 7px;margin:3px 4px 0 0;background:#262b36;color:var(--mut)}
-.tag.ai{background:rgba(255,107,107,.15);color:var(--bad)}
-.tag.md{background:rgba(245,184,74,.15);color:var(--warn)}
-.tag.ok{background:rgba(62,207,142,.15);color:var(--ok)}
+.tag{display:inline-block;font-size:12px;border-radius:5px;padding:1px 7px;margin:3px 4px 0 0;background:var(--btn2);color:var(--mut)}
+.tag.ai{background:rgba(198,47,47,.12);color:var(--bad)}
+.tag.md{background:rgba(168,95,0,.12);color:var(--warn)}
+.tag.ok{background:rgba(14,138,88,.12);color:var(--ok)}
 .note{font-size:13px;color:var(--mut);border-left:3px solid var(--warn);padding:6px 12px;margin-top:16px}
-select{background:#0c0e12;color:var(--txt);border:1px solid var(--line);border-radius:6px;padding:5px 8px;font:inherit}
+select{background:var(--inset);color:var(--txt);border:1px solid var(--line);border-radius:6px;padding:5px 8px;font:inherit}
 input[type=range],input[type=checkbox]{accent-color:var(--acc)}
 .err{color:var(--bad)}
 .legend{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:14px}
 .lg{display:flex;align-items:center;gap:6px;font-size:13px;cursor:pointer}
 .lg b{color:var(--mut);font-weight:600}
 .lg .sw{width:12px;height:12px;border-radius:3px;background:var(--c)}
-.review{margin-top:6px;background:#0c0e12;border:1px solid var(--line);border-radius:8px;padding:14px;max-height:520px;overflow:auto;white-space:pre-wrap;font-size:15px;line-height:1.75}
+.review{margin-top:6px;background:var(--inset);border:1px solid var(--line);border-radius:8px;padding:14px;max-height:520px;overflow:auto;white-space:pre-wrap;font-size:15px;line-height:1.75}
 .ed{cursor:pointer;border-radius:3px}
 .ed .o{background:color-mix(in srgb,var(--c) 28%,transparent);border-bottom:2px solid var(--c);border-radius:3px;padding:0 1px}
 .ed.on .o{text-decoration:line-through;opacity:.55}
-.ed .r{display:none;background:rgba(62,207,142,.18);color:var(--ok);border-radius:3px;padding:0 2px;margin-left:2px}
+.ed .r{display:none;background:rgba(14,138,88,.14);color:var(--ok);border-radius:3px;padding:0 2px;margin-left:2px}
 .ed.on .r{display:inline}
 .ed.fl{cursor:help}.ed.fl .o{background:none;border-bottom:2px dotted var(--c)}
 .ed:hover .o{outline:1px solid var(--c)}
@@ -69,7 +72,7 @@ input[type=range],input[type=checkbox]{accent-color:var(--acc)}
 </style>
 </head>
 <body>
-<header><h1>AF OmniDoc <small>v3</small></h1><span class="badge" title="Content-Security-Policy blocks every network request">● Offline · nothing leaves this device</span></header>
+<header><div class="brand" id="brandbtn" title="About AF OmniDoc" role="button" tabindex="0"><img class="mark" alt="" src="{{MARK}}"><div class="bt"><h1><span class="n1">AF</span> <span class="n2">Omni</span><span class="n3">Doc</span> <small>v4.2</small></h1><div class="tag1">All-in-one document toolkit</div></div></div><span class="badge" title="Content-Security-Policy blocks every network request">● Offline · nothing leaves this device</span></header>
 <nav>
   <button data-t="text" class="on">Text</button>
   <button data-t="files">Files</button>

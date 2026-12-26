@@ -91,3 +91,10 @@ async function saveFile(blob,name){
   }
   download(blob,name);return name+' (in Downloads)';
 }
+
+/* About dialog (logo click) */
+(function(){const b=document.getElementById('brandbtn'),d=document.getElementById('aboutdlg');if(!b||!d)return;
+ const open=()=>d.showModal?d.showModal():d.setAttribute('open','');
+ b.addEventListener('click',open);b.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open();}});
+ document.getElementById('aboutclose').addEventListener('click',()=>d.close());
+ d.addEventListener('click',e=>{if(e.target===d)d.close();});})();
