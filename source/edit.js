@@ -3,7 +3,7 @@ const ED={file:null,pages:[],items:[],tool:'select',sel:null,nextId:1,fields:[],
 const hexRgb=h=>{const n=parseInt(h.slice(1),16);return PDFLib.rgb((n>>16&255)/255,(n>>8&255)/255,(n&255)/255);};
 const CSSFONT={Helvetica:'Helvetica, Arial, sans-serif',TimesRoman:'"Times New Roman", Times, serif',Courier:'"Courier New", Courier, monospace'};
 const textFontKey=it=>stdFontKey({mono:it.font==='Courier',serif:it.font==='TimesRoman',bold:it.bold,italic:it.italic});
-const cssFontOf=(it,px)=>`${it.italic?'italic ':''}${it.bold?'700 ':''}${px}px ${CSSFONT[it.font]}`;
+const cssFontOf=(it,px)=>`${it.italic?'italic ':''}${it.bold?'700 ':''}${px}px ${cssFam(it.font)}`;
 setupDrop($('#eddrop'),$('#edfile'),async files=>{
   const [f]=await readFiles(files.slice(0,1));if(!f)return;
   try{
@@ -14,9 +14,9 @@ setupDrop($('#eddrop'),$('#edfile'),async files=>{
     await edOpen(bytes,name);
   }catch(e){toast(`${f.name}: ${e.message}`,true);}
 });
-async function edOpen(bytes,name){
+async function edOpen(bytes,name,opt={}){
   await loadPdfLib(bytes);                                    // throws if encrypted
-  ED.file={bytes,name};ED.items=[];ED.sel=null;ED.pages=[];ED.undo=[];ED.redo=[];ED.zoom='fitw';setDirty(false);histButtons();
+  ED.file={bytes,name};ED.items=[];ED.sel=null;ED.pages=[];ED.undo=[];ED.redo=[];ED.zoom='fitw';setDirty(false);histButtons();ED.dirtyAt=0;VH.lastAuto=0;
   const pj=await pdfjsOpen(bytes);
   $('#edpages').innerHTML='';$('#edbar').hidden=false;$('#eddrop').hidden=true;
   for(let i=0;i<pj.numPages;i++){
@@ -33,6 +33,7 @@ async function edOpen(bytes,name){
   try{ED.fields=doc.getForm().getFields().filter(f=>!(f instanceof PDFLib.PDFSignature)&&!(f instanceof PDFLib.PDFButton));}catch(e){}
   renderFormPanel();edStats();updatePageInfo();
   toast(`Opened ${name} · ${pj.numPages} page(s)${ED.fields.length?` · ${ED.fields.length} form field(s)`:''}`);
+  if(!opt.noSnap)vhOnOpen();else $('#recover').hidden=true;
 }
 function zoomFor(){
   const box=$('#edpages'),W=Math.max(200,box.clientWidth-40),H=Math.max(200,box.clientHeight-50);
@@ -147,7 +148,7 @@ function drawItem(it){
   }
   const el=it.el,s=m.scale;
   el.style.left=it.x*s+'px';el.style.top=it.y*s+'px';
-  if(it.type==='text'){const t=el.querySelector('.tx');Object.assign(t.style,{fontSize:it.size*s+'px',fontFamily:CSSFONT[it.font],fontWeight:it.bold?'700':'400',fontStyle:it.italic?'italic':'normal',color:it.color,lineHeight:1.2});measure();}
+  if(it.type==='text'){const t=el.querySelector('.tx');Object.assign(t.style,{fontSize:it.size*s+'px',fontFamily:cssFam(it.font),fontWeight:it.bold?'700':'400',fontStyle:it.italic?'italic':'normal',color:it.color,lineHeight:1.2});measure();}
   else if(it.type==='shape'){el.style.width=Math.max(it.w*s,6)+'px';el.style.height=Math.max(it.h*s,6)+'px';
     const sp=el.querySelector('.sp'),hd=el.querySelector('.hd'),P=shapePaths(it,s,0,0);
     sp.setAttribute('d',P.d);sp.setAttribute('fill',it.fill||'none');sp.setAttribute('stroke',it.stroke||'none');sp.setAttribute('stroke-width',(it.lw||0)*s);sp.setAttribute('stroke-linecap','round');sp.setAttribute('stroke-linejoin','round');
@@ -224,7 +225,7 @@ const snap=it=>{const o={};HF.forEach(k=>{if(k in it)o[k]=it[k];});return o;};
 function applySnap(it,o){Object.assign(it,o);if((it.type==='text'||it.type==='tedit')&&it.el){const t=it.el.querySelector('.tx');if(t.innerText!==it.text)t.innerText=it.text;}drawItem(it);if(ED.sel===it)loadProps(it);}
 function pushHist(op){if(ED.noHist)return;ED.undo.push(op);ED.redo=[];setDirty(true);histButtons();}
 function histButtons(){$('#ed_undo').disabled=!ED.undo.length;$('#ed_redo').disabled=!ED.redo.length;}
-function setDirty(d){ED.dirty=d;$('#ed_dirty').hidden=!d;}
+function setDirty(d){ED.dirty=d;if(d)ED.dirtyAt=Date.now();$('#ed_dirty').textContent='● Unsaved changes';$('#ed_dirty').hidden=!d;}
 function runOp(op,back){
   if(op.t==='add'){if(back)detachItem(op.it);else attachItem(op.it,-1);}
   else if(op.t==='rm'){if(back)attachItem(op.it,op.i);else detachItem(op.it);}
@@ -409,8 +410,9 @@ async function buildEditedPdf(flatAll){
       if(it.fill)o.color=hexRgb(it.fill);if(it.stroke&&it.lw){o.borderColor=hexRgb(it.stroke);o.borderWidth=it.lw;}
       page.drawSvgPath(P.d,o);if(P.head)page.drawSvgPath(P.head,{x:ox,y:oy,color:hexRgb(it.stroke),opacity:it.op});}
     else if(it.type==='text'){
-      const fk=textFontKey(it);const font=fonts[fk]||(fonts[fk]=await doc.embedFont(StandardFonts[fk]));
-      let ok=true;try{it.text.split('\n').forEach(l=>font.encodeText(l));}catch(e){ok=false;}
+      let font,ok=true;
+      if(String(it.font).startsWith('sys:')){font=await embedSysFont(doc,fonts,it.font,it.bold,it.italic,rep);if(!font||!fontCanDraw(font,it.text)){ok=false;if(font)rep.push(`${it.font.slice(4)}: some characters aren't in the font, so that text is saved as a picture`);}}
+      else{const fk=textFontKey(it);font=fonts[fk]||(fonts[fk]=await doc.embedFont(StandardFonts[fk]));try{it.text.split('\n').forEach(l=>font.encodeText(l));}catch(e){ok=false;}}
       if(ok)it.text.split('\n').forEach((ln,k)=>page.drawText(ln,{x:R.x+2,y:R.y+R.height-it.size*0.95-it.size*1.2*k,size:it.size,font,color:hexRgb(it.color)}));
       else page.drawImage(await doc.embedPng(await textItemPng(it)),R);
     }
@@ -453,7 +455,7 @@ $('#sv_go').onclick=ev=>busy(ev.target,async()=>{
   }
   const where=await saveFile(new Blob([SV.prepared.bytes],{type:'application/pdf'}),name);
   if(where===null){toast('Save cancelled');return;}
-  setDirty(false);$('#savedlg').close();toast('Saved: '+where+' · '+(SV.prepared.rep.join(' · ')||`${ED.items.length} change(s)`));SV.prepared=null;
+  vhOnSave(name,SV.prepared.bytes);setDirty(false);$('#savedlg').close();toast('Saved: '+where+' · '+(SV.prepared.rep.join(' · ')||`${ED.items.length} change(s)`));SV.prepared=null;
 });
 function renderChecks(checks,rep){
   const L={bad:'Problem',warn:'Warning',ok:'OK',info:'Note'};
@@ -565,6 +567,19 @@ async function integrityCheck(bytes,build){
     if(!tc.items.some(t=>t.str&&t.str.trim())){const {canvas}=await renderPdfPage(page,0.25);const d=canvas.getContext('2d').getImageData(0,0,canvas.width,canvas.height).data;let ink=0;for(let k=0;k<d.length;k+=4)if(d[k]<235||d[k+1]<235||d[k+2]<235)ink++;if(ink<4)blank.push(i);}}
   out.push(blank.length?{level:'warn',msg:`Blank page(s): ${blank.join(', ')}`}:{level:'ok',msg:'No blank pages.'});
   if(over.length)out.push({level:'warn',msg:`Text runs past the page edge on page(s): ${over.join(', ')}`});
+  // 4b. page numbers in sequence, and content too close to the paper edge
+  {const pnum=new Map(),near=new Set();const EDGE=18;
+   for(let i=1;i<=pj.numPages;i++){const page=await pj.getPage(i);const [x0,y0,x1,y1]=page.view,H=y1-y0;const tc=await page.getTextContent();
+     for(const t of tc.items){if(!t.str||!t.str.trim())continue;const tx=t.transform[4],ty=t.transform[5],tw=t.width||0,th=t.height||0;
+       if(tx<x0+EDGE||tx+tw>x1-EDGE||ty<y0+EDGE||ty+th>y1-EDGE)near.add(i);
+       if(!page.rotate&&(ty<y0+H*0.1||ty>y1-H*0.1)){const m=t.str.trim().match(/^(?:page\s*)?(\d{1,4})(?:\s*(?:of|\/)\s*\d{1,4})?$/i);if(m&&!pnum.has(i))pnum.set(i,+m[1]);}}}
+   ED.items.forEach(it=>{const m=ED.pages[it.page];if(m&&it.type!=='erase'&&it.type!=='redact'&&(it.x<EDGE||it.y<EDGE||it.x+it.w>m.vp1.width-EDGE||it.y+it.h>m.vp1.height-EDGE)&&!(it.x<-1||it.y<-1))near.add(it.page+1);});
+   if(pj.numPages>=3&&pnum.size>=Math.ceil(pj.numPages*0.5)){
+     const first=[...pnum.keys()][0],base=pnum.get(first)-first,bad=[];
+     for(let i=1;i<=pj.numPages;i++)if(pnum.get(i)!==base+i)bad.push(i);
+     out.push(bad.length?{level:'warn',msg:`Page numbers are missing or out of sequence on page(s): ${bad.join(', ')}`}:{level:'ok',msg:`Page numbers run in sequence on all ${pj.numPages} pages.`});}
+   if(near.size)out.push({level:'info',msg:`Content sits within 0.25 in (6 mm) of the paper edge on page(s) ${[...near].slice(0,12).join(', ')}${near.size>12?'…':''}. Many printers can't print that close.`});
+  }
   // 5. items placed outside the page
   const outside=ED.items.filter(it=>{const m=ED.pages[it.page];return it.x<-1||it.y<-1||it.x+it.w>m.vp1.width+1||it.y+it.h>m.vp1.height+1;});
   if(outside.length)out.push({level:'warn',msg:`${outside.length} added item(s) sit partly off the page and will be cut off.`});
@@ -582,3 +597,4 @@ async function integrityCheck(bytes,build){
   if(ED.fields.length)out.push({level:'ok',msg:'Form entries are included.'});
   return out;
 }
+$('#ed_sysfonts').onclick=ev=>busy(ev.target,async()=>{const n=await loadSystemFonts();toast(n+' font families available');});

@@ -1,6 +1,6 @@
 [package]
 name = "af-omnidoc"
-version = "4.2.0"
+version = "4.3.0"
 edition = "2021"
 
 [build-dependencies]
@@ -9,6 +9,8 @@ tauri-build = { version = "2", features = [] }
 [dependencies]
 tauri = { version = "2", features = [] }
 tauri-plugin-dialog = "2"
+ttf-parser = "0.25"
+serde = { version = "1", features = ["derive"] }
 
 [profile.release]
 codegen-units = 1

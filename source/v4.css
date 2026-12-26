@@ -106,3 +106,9 @@ dialog h3{margin:0 0 4px}
 #aboutdlg h2{margin:0;font-size:34px;font-weight:800;line-height:1.05;letter-spacing:-.02em}#aboutdlg h2 .n3{color:var(--acc)}
 #aboutdlg .tl{color:var(--mut);margin:4px 0 0;font-style:italic}
 #aboutdlg ul{margin:16px 0 0;padding-left:18px;color:var(--mut);font-size:13px}
+
+.recover{background:#fff7e0;border:1px solid #e6c36a;color:#5a4300;border-radius:8px;padding:8px 12px;margin-bottom:10px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.recover[hidden]{display:none}
+#histdlg{border:1px solid var(--line);border-radius:14px;background:var(--panel);color:var(--txt);min-width:520px;max-width:90vw;box-shadow:0 20px 60px rgba(0,20,80,.3)}#histdlg::backdrop{background:rgba(0,20,60,.45)}
+.hist{margin-top:12px;max-height:50vh;overflow:auto;display:flex;flex-direction:column;gap:8px}
+.hrow{display:flex;justify-content:space-between;gap:12px;align-items:center;border:1px solid var(--line);border-radius:8px;padding:8px 10px}
