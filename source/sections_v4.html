@@ -170,13 +170,17 @@
   </div>
   <div class="row">
     <button class="btn" id="ocr_go" disabled>Read text</button>
-    <span class="stats">Save as:</span>
     <button class="btn sec" id="ocr_docxl" disabled>Word, keep layout (.docx)</button>
-    <button class="btn sec" id="ocr_docx" disabled>Word, text only (.docx)</button>
     <button class="btn sec" id="ocr_pdf" disabled>Searchable PDF</button>
-    <button class="btn sec" id="ocr_txt" disabled>Text (.txt)</button>
     <button class="btn sec" id="ocr_send" disabled>Send to Text tab</button>
     <button class="btn sec" id="ocr_clear">Clear</button>
+  </div>
+  <div class="row cvrow">
+    <b>Convert to editable document</b>
+    <select id="cv_fmt"><option value="docx">Word (.docx)</option><option value="odt">OpenDocument (.odt)</option><option value="rtf">Rich Text (.rtf)</option><option value="html">Web page (.html)</option><option value="txt">Plain text (.txt)</option></select>
+    <label>File name <input id="cv_name" placeholder="same as the original" style="width:220px"></label>
+    <button class="btn sec" id="cv_prev" disabled>Preview</button>
+    <button class="btn" id="cv_save" disabled>Convert and save…</button>
   </div>
   <div class="progress"><div id="ocr_bar"></div></div>
   <div class="stats" id="ocr_stats"></div>
@@ -191,3 +195,5 @@
 <div class="row" style="margin-top:18px;justify-content:flex-end"><button class="btn sec" id="aboutclose">Close</button></div></dialog>
 
 <dialog id="histdlg"><h3>Version history</h3><div class="stats">Kept on this computer only. A version is stored each time you save, plus the original and an autosave.</div><div id="hist_list" class="hist"></div><div class="row" style="margin-top:12px"><button class="btn sec" id="hist_close">Close</button></div></dialog>
+
+<dialog id="cvdlg"><div class="row" style="justify-content:space-between"><h3 style="margin:0">Preview</h3><select id="cv_which" hidden></select></div><div class="stats" id="cv_sum"></div><div id="cv_pv" class="cvpv"></div><div class="row" style="margin-top:12px"><button class="btn" id="cv_save2">Convert and save…</button><button class="btn sec" id="cv_close">Close</button></div></dialog>

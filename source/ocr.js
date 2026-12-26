@@ -18,7 +18,7 @@ setupDrop($('#ocrdrop'),$('#ocrfile'),async files=>{
   $('#ocr_go').disabled=!OC.files.length;
 });
 $('#ocr_clear').onclick=()=>{OC.files=[];OC.results=[];$('#ocr_list').innerHTML='';$('#ocr_out').value='';setOcrOutputs(false);$('#ocr_go').disabled=true;$('#ocr_stats').textContent='';$('#ocr_bar').style.width='0';};
-function setOcrOutputs(on){['ocr_txt','ocr_docx','ocr_docxl','ocr_pdf','ocr_send'].forEach(id=>$('#'+id).disabled=!on);}
+function setOcrOutputs(on){['cv_prev','cv_save','ocr_docxl','ocr_pdf','ocr_send'].forEach(id=>$('#'+id).disabled=!on);}
 
 function joinLines(lines){
   let s='';for(const l of lines){if(!s){s=l;continue;}
@@ -84,11 +84,10 @@ $('#ocr_go').onclick=ev=>busy(ev.target,async()=>{
   bar.style.width='100%';
   $('#ocr_out').value=OC.results.map(r=>(OC.results.length>1?`=== ${r.file.name} ===\n\n`:'')+r.pages.map(p=>p.paras.join('\n\n')).join('\n\n— page break —\n\n')).join('\n\n');
   st.textContent=`Done · ${textCount} page(s) had real text, ${ocrCount} page(s) read with OCR`;
-  setOcrOutputs(true);
+  setOcrOutputs(true);$('#cv_name').value=OC.results.length===1?baseName(OC.results[0].file.name):'';
 });
 const ocrBase=r=>baseName(r.file.name);
 function multiDownload(files,zipName){const k=Object.keys(files);if(k.length===1)download(new Blob([files[k[0]]]),k[0]);else zipDownload(files,zipName);}
-$('#ocr_txt').onclick=()=>{const files={};OC.results.forEach(r=>files[ocrBase(r)+'.txt']=TE.encode(r.pages.map(p=>p.paras.join('\n\n')).join('\n\n\f\n\n')));multiDownload(files,'text.zip');};
 $('#ocr_send').onclick=()=>{$('#tin').value=$('#ocr_out').value;document.querySelector('nav button[data-t=text]').click();refresh();};
 const xmlEsc=s=>s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c])).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g,'');
 function makeDocx(pages){
@@ -108,7 +107,6 @@ function makeDocx(pages){
   const z={};for(const [k,v] of Object.entries(files))z[k]=[TE.encode(v),{mtime:new Date(1980,0,2)}];
   return fflate.zipSync(z);
 }
-$('#ocr_docx').onclick=()=>{const files={};OC.results.forEach(r=>files[ocrBase(r)+'.docx']=makeDocx(r.pages.map(p=>p.paras)));multiDownload(files,'word.zip');};
 $('#ocr_pdf').onclick=ev=>busy(ev.target,async()=>{
   const files={};let words=0;
   for(const r of OC.results){
