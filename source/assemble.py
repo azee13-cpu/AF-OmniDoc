@@ -10,7 +10,7 @@ html=html.replace('<button data-t="files">Files</button>','<button data-t="files
 html=html.replace('<small>v3</small>','<small>v4.5</small>',1) if '<small>v3</small>' in html else html
 i=html.index('\n</main>'); html=html[:i]+'\n'+(SRC/'sections_v4.html').read_text()+html[i:]
 def uri(n): return 'data:image/png;base64,'+base64.b64encode((SRC/'assets'/n).read_bytes()).decode()
-html=html.replace('{{MARKD}}','data:image/svg+xml;base64,'+base64.b64encode((SRC/'assets'/'mark-dark.svg').read_bytes()).decode()).replace('{{MARK}}',uri('mark.png')).replace('{{MARKBIG}}',uri('mark-big.png')).replace('{{VER}}','4.6')
+html=html.replace('{{MARKD}}','data:image/svg+xml;base64,'+base64.b64encode((SRC/'assets'/'mark-dark.svg').read_bytes()).decode()).replace('{{MARK}}',uri('mark.png')).replace('{{MARKBIG}}',uri('mark-big.png')).replace('{{VER}}','4.6.1')
 pj=L/'pdfjs-dist-3.11.174/package/build'; ts=L/'tesseract.js-5.1.1/package/dist'
 core=L/'tesseract.js-core-5.1.1/package/tesseract-core-simd-lstm.wasm.js'
 eng=L/'tesseract.js-data-eng-1.0.0/package/4.0.0_best_int/eng.traineddata.gz'
