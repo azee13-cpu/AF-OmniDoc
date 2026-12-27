@@ -14,13 +14,13 @@ function PJ(){
 }
 async function pdfjsOpen(bytes){return PJ().getDocument({data:bytes.slice(),isEvalSupported:false,useSystemFonts:true}).promise;}
 const MAX_CANVAS_PX=15e6;
-async function renderPdfPage(page,scale,extraRot=0){
+async function renderPdfPage(page,scale,extraRot=0,opts={}){
   const rotation=((page.rotate+extraRot)%360+360)%360;
   let vp=page.getViewport({scale,rotation});
   if(vp.width*vp.height>MAX_CANVAS_PX){scale*=Math.sqrt(MAX_CANVAS_PX/(vp.width*vp.height));vp=page.getViewport({scale,rotation});}
   const c=document.createElement('canvas');c.width=Math.max(1,Math.floor(vp.width));c.height=Math.max(1,Math.floor(vp.height));
   const ctx=c.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,c.width,c.height);
-  await page.render({canvasContext:ctx,viewport:vp}).promise;
+  await page.render({canvasContext:ctx,viewport:vp,optionalContentConfigPromise:opts&&opts.oc}).promise;
   return {canvas:c,vp,scale};
 }
 const canvasBlob=(c,type='image/jpeg',q=0.9)=>new Promise(r=>c.toBlob(r,type,q));

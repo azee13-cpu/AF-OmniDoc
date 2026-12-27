@@ -88,6 +88,18 @@
         <div class="tg">Insert</div>
         <button id="ed_img" title="Insert an image">🖼 Image…</button><input type="file" id="ed_imgfile" accept="image/*" hidden>
         <button id="ed_sig" title="Insert a signature">✍ Signature…</button>
+        <button data-tool="table" title="Insert a table">▦ Table</button>
+        <button data-tool="note" title="Sticky note (saved as a PDF comment)">🗒 Sticky note</button>
+        <div class="tg">Form fields</div>
+        <button data-tool="ftext" title="Fillable text field">▭ Text field</button>
+        <button data-tool="fcheck" title="Checkbox">☑ Checkbox</button>
+        <button data-tool="fdrop" title="Dropdown list">▾ Dropdown</button>
+        <button data-tool="fradio" title="Radio button">◉ Radio</button>
+        <div class="tg">Pages</div>
+        <button id="ed_pblank" title="Insert a blank page after this one">＋ Blank page</button>
+        <button id="ed_pdup" title="Duplicate this page">⧉ Duplicate page</button>
+        <button id="ed_pdel" title="Delete this page">🗑 Delete page</button>
+        <button id="ed_phf" title="Page numbers, headers and footers">№ Numbers, header, footer…</button>
       </div>
       <div class="edpages" id="edpages"></div>
       <aside class="wprops" id="ed_props">
@@ -102,6 +114,38 @@
             <select id="ed_fsizes"><option value="">pick</option><option>6</option><option>8</option><option>9</option><option>10</option><option>11</option><option>12</option><option>14</option><option>16</option><option>18</option><option>20</option><option>24</option><option>28</option><option>32</option><option>36</option><option>48</option><option>72</option></select></span>
             <input type="range" id="ed_fsizer" min="4" max="96" step="0.5" value="11"></label>
           <label>Colour <input type="color" id="ed_tcol" value="#000000"></label>
+          <label>Box fill <span class="row tight"><input type="checkbox" id="ed_tbfillon"> <input type="color" id="ed_tbfill" value="#fff6c2"></span></label>
+          <label>Box border <span class="row tight"><input type="color" id="ed_tbcol" value="#000000"> <select id="ed_tblw"><option value="0">none</option><option value="0.5">hairline</option><option value="1">1 pt</option><option value="2">2 pt</option><option value="3">3 pt</option></select></span></label>
+        </div>
+        <div class="pp" data-for="table">
+          <div class="ph">Table</div>
+          <div class="row tight" data-newonly><label>Rows <input type="number" id="ed_trows" value="3" min="1" max="40" style="width:56px"></label><label>Columns <input type="number" id="ed_tcols" value="3" min="1" max="20" style="width:56px"></label></div>
+          <label data-newonly>Text size <input type="number" id="ed_tsize" value="11" min="5" max="48" step="0.5" style="width:64px"></label>
+          <label data-newonly>Line weight <select id="ed_tlw"><option value="0.5">hairline</option><option value="1" selected>1 pt</option><option value="2">2 pt</option></select></label>
+          <label class="chk" data-newonly><input type="checkbox" id="ed_thead" checked> Shaded bold header row</label>
+          <div id="ed_tsel" hidden><div class="ph">Selected table</div>
+          <div class="row tight"><button class="btn sec mini" id="ed_tradd">＋ Row</button><button class="btn sec mini" id="ed_trdel">− Row</button></div><div class="row tight"><button class="btn sec mini" id="ed_tcadd">＋ Column</button><button class="btn sec mini" id="ed_tcdel">− Column</button></div>
+          <label>Text <span class="row tight"><input type="number" id="ed_tsel_size" value="11" min="5" max="48" step="0.5" style="width:60px"><input type="color" id="ed_tsel_col" value="#000000"></span></label>
+          <label>Lines <span class="row tight"><input type="color" id="ed_tsel_bcol" value="#333333"><select id="ed_tsel_lw"><option value="0.5">hairline</option><option value="1">1 pt</option><option value="2">2 pt</option></select></span></label>
+          <label>Header row <span class="row tight"><input type="checkbox" id="ed_tsel_head"><input type="color" id="ed_tsel_hfill" value="#e6ecf8"></span></label>
+          <label>Cell fill <span class="row tight"><input type="checkbox" id="ed_tsel_fillon"><input type="color" id="ed_tsel_fill" value="#ffffff"></span></label>
+          <div class="stats">Equal columns, one line per cell. Merged cells aren't supported.</div></div>
+        </div>
+        <div class="pp" data-for="note">
+          <div class="ph">Sticky note</div>
+          <textarea id="ed_ntext" rows="5" placeholder="Type the comment"></textarea>
+          <label>Colour <select id="ed_ncol"><option value="yellow">Yellow</option><option value="blue">Blue</option><option value="green">Green</option><option value="pink">Pink</option></select></label>
+        </div>
+        <div class="pp" data-for="field">
+          <div class="ph">Form field</div>
+          <label>Field name <input id="ed_fname"></label>
+          <label data-fk="drop">Choices, separated by commas <textarea id="ed_fopts" rows="3"></textarea></label>
+          <label data-fk="radio">This button's value <input id="ed_fval"></label>
+          <div class="stats" data-fk="radio">Radio buttons with the same field name form one group.</div>
+        </div>
+        <div class="pp" data-for="image">
+          <div class="ph">Image</div>
+          <label>Rotate <span class="row tight"><button class="btn sec mini" id="ed_rotl">↺ 90°</button><button class="btn sec mini" id="ed_rotr">↻ 90°</button><input type="number" id="ed_rot" value="0" min="0" max="359" style="width:62px">°</span></label>
         </div>
         <div class="pp" data-for="shape">
           <div class="ph">Shape</div>
@@ -124,6 +168,19 @@
         <div class="pp" data-for="page">
           <div class="ph">Document</div>
           <label class="chk"><input type="checkbox" id="ed_wm"> Remove layer watermarks on save</label>
+          <label class="chk"><input type="checkbox" id="ed_ncomm" checked> Keep sticky notes in the saved file</label>
+          <div class="ph">Selected object</div>
+          <div class="row tight"><button class="btn sec mini" id="ed_dup" title="Duplicate (Ctrl/⌘+D)">⧉ Duplicate</button><button class="btn sec mini" id="ed_del">Delete</button></div>
+          <div class="row tight"><button class="btn sec mini" id="ed_zfwd" title="Bring forward">▲ Forward</button><button class="btn sec mini" id="ed_zback" title="Send backward">▼ Back</button></div>
+          <div class="row tight"><button class="btn sec mini" id="ed_zfront">⤒ To front</button><button class="btn sec mini" id="ed_zbottom">⤓ To back</button></div>
+          <div class="stats">Arrow keys nudge the selection (Shift = 10×).</div>
+          <div class="ph">All objects</div>
+          <div id="ed_objs" class="objs"></div>
+        </div>
+        <div class="pp" data-for="page" id="ed_layerspp" hidden>
+          <div class="ph">Layers</div>
+          <div id="ed_layers"></div>
+          <div class="stats">Hiding a layer is saved in the file.</div>
         </div>
         <div class="pp help" id="ed_help"></div>
         <aside class="edform" id="edform" hidden></aside>
@@ -148,6 +205,21 @@
   <div class="checks" id="sv_checks"></div>
   <div class="row" style="margin-top:12px"><button class="btn" id="sv_go">Save</button><button class="btn sec" id="sv_cancel">Cancel</button><span class="stats" id="sv_where"></span></div>
 </dialog>
+<dialog id="hfdlg">
+  <h3>Page numbers, headers and footers</h3>
+  <p class="stats">Type text in any box. <b>{n}</b> = page number, <b>{N}</b> = number of pages, <b>{date}</b> = today. Example: <i>Page {n} of {N}</i>. This is applied to the PDF now; History keeps a copy from just before.</p>
+  <div class="hfgrid"><span></span><b>Left</b><b>Centre</b><b>Right</b>
+    <b>Header</b><input id="hf_hl"><input id="hf_hc"><input id="hf_hr">
+    <b>Footer</b><input id="hf_fl"><input id="hf_fc" value="Page {n} of {N}"><input id="hf_fr"></div>
+  <div class="opts">
+    <label>Size <input type="number" id="hf_size" value="10" min="6" max="24" style="width:60px"></label>
+    <label>Margin <input type="number" id="hf_margin" value="12" min="5" max="40" style="width:60px"> mm</label>
+    <label>Colour <input type="color" id="hf_col" value="#444444"></label>
+    <label>First page shows <input type="number" id="hf_start" value="1" min="0" style="width:60px"></label>
+    <label>Pages <select id="hf_scope"><option value="all">All</option><option value="range">Range</option></select> <input type="number" id="hf_from" value="1" min="1" style="width:56px"> to <input type="number" id="hf_to" min="1" style="width:56px"></label>
+  </div>
+  <div class="row" style="margin-top:12px"><button class="btn" id="hf_go">Apply</button><button class="btn sec" id="hf_cancel">Cancel</button></div>
+</dialog>
 <dialog id="sigdlg">
   <h3>Signature</h3>
   <p class="stats">Draw with mouse, trackpad or pen, or type your name.</p>
@@ -158,7 +230,7 @@
     <label>Ink <select id="sig_ink"><option value="#111111">Black</option><option value="#1a3d8f">Blue</option></select></label>
     <label><input type="checkbox" id="sig_remember"> Remember on this computer</label>
   </div>
-  <div id="sig_saved" class="row" hidden><img id="sig_savedimg" alt="saved signature"><button class="btn sec" id="sig_usesaved">Use saved</button><button class="btn sec" id="sig_forget">Forget saved</button></div>
+  <div id="sig_saved" class="row" hidden><span class="stats">Saved on this computer. Click one to place it:</span><span id="sig_list" class="siglist"></span></div>
   <div class="row" style="margin-top:12px"><button class="btn" id="sig_use">Place on page</button><button class="btn sec" id="sig_clear">Clear</button><button class="btn sec" id="sig_cancel">Cancel</button></div>
 </dialog>
 
