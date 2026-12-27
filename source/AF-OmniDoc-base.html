@@ -6,13 +6,14 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src blob: data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
 <title>AF OmniDoc</title>
 <style>
-:root{--bg:#f3f6fc;--panel:#ffffff;--line:#d5dded;--txt:#0b1530;--mut:#586685;--acc:#0b5fd8;--ok:#0e8a58;--warn:#a85f00;--bad:#c62f2f;--inset:#eef3fb;--btn2:#e3eaf6;--navy:#001a4d}
+:root{--bg:#f3f6fc;--panel:#ffffff;--line:#d5dded;--txt:#0b1530;--mut:#586685;--acc:#0b5fd8;--ok:#0e8a58;--warn:#a85f00;--bad:#c62f2f;--inset:#eef3fb;--btn2:#e3eaf6;--navy:#001a4d;--wm1:#001a4d;--wm2:#0b5fd8;--shadow:rgba(0,20,80,.18);color-scheme:light}
+:root[data-theme=dark]{--bg:#0a1124;--panel:#111a33;--line:#27335a;--txt:#e8edf9;--mut:#9aa8c7;--acc:#2b7be4;--ok:#3ecf8e;--warn:#f5b84a;--bad:#ff7b7b;--inset:#0c1430;--btn2:#1d2850;--navy:#ffffff;--wm1:#ffffff;--wm2:#5aa5ff;--shadow:rgba(0,0,0,.5);color-scheme:dark}
 *{box-sizing:border-box}
 body{margin:0;font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--txt)}
 header{display:flex;align-items:center;justify-content:space-between;padding:10px 22px;border-bottom:1px solid var(--line);background:var(--panel);gap:10px;flex-wrap:wrap}
 .brand{display:flex;align-items:center;gap:12px;cursor:pointer}.brand .mark{height:46px;width:auto;display:block}
 .brand .tag1{font-size:12px;color:var(--mut);letter-spacing:.02em;margin-top:1px}
-header h1 .n1,header h1 .n2{color:var(--navy)}header h1 .n3{color:var(--acc)}header h1{font-size:22px;font-weight:800;letter-spacing:-.01em;line-height:1.1}header h1 small{font-size:11px;font-weight:500}
+header h1 .n1,header h1 .n2{color:var(--wm1)}header h1 .n3{color:var(--wm2)}.hr{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.mark.dk{display:none}:root[data-theme=dark] .mark.lt{display:none}:root[data-theme=dark] .mark.dk{display:block}header h1{font-size:22px;font-weight:800;letter-spacing:-.01em;line-height:1.1}header h1 small{font-size:11px;font-weight:500}
 header h1{margin:0}
 header h1 small{color:var(--mut);font-weight:400;font-size:12px;margin-left:6px}
 .badge{font-size:12px;color:var(--ok);border:1px solid var(--ok);border-radius:99px;padding:3px 10px}
@@ -72,7 +73,7 @@ input[type=range],input[type=checkbox]{accent-color:var(--acc)}
 </style>
 </head>
 <body>
-<header><div class="brand" id="brandbtn" title="About AF OmniDoc" role="button" tabindex="0"><img class="mark" alt="" src="{{MARK}}"><div class="bt"><h1><span class="n1">AF</span> <span class="n2">Omni</span><span class="n3">Doc</span> <small>v4.4</small></h1><div class="tag1">All-in-one document toolkit</div></div></div><span class="badge" title="Content-Security-Policy blocks every network request">● Offline · nothing leaves this device</span></header>
+<header><div class="brand" id="brandbtn" title="About AF OmniDoc" role="button" tabindex="0"><img class="mark lt" alt="" src="{{MARK}}"><img class="mark dk" alt="" src="{{MARKD}}"><div class="bt"><h1><span class="n1">AF</span> <span class="n2">Omni</span><span class="n3">Doc</span> <small>v4.5</small></h1><div class="tag1">All-in-one document toolkit</div></div></div><div class="hr"><button class="btn sec mini" id="themebtn" title="Switch between automatic, light and dark">Theme: Auto</button><span class="badge" title="Content-Security-Policy blocks every network request">● Offline · nothing leaves this device</span></div></header>
 <nav>
   <button data-t="text" class="on">Text</button>
   <button data-t="files">Files</button>

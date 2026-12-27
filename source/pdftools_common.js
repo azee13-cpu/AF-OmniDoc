@@ -98,3 +98,11 @@ async function saveFile(blob,name){
  b.addEventListener('click',open);b.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open();}});
  document.getElementById('aboutclose').addEventListener('click',()=>d.close());
  d.addEventListener('click',e=>{if(e.target===d)d.close();});})();
+
+/* theme: automatic (follows the system), light or dark; remembered on this device */
+(function(){const btn=document.getElementById('themebtn');if(!btn)return;const mq=window.matchMedia?matchMedia('(prefers-color-scheme: dark)'):null;
+ const modes=['auto','light','dark'],label={auto:'Auto',light:'Light',dark:'Dark'};
+ let mode='auto';try{mode=localStorage.getItem('af-theme')||'auto';}catch(e){}if(!modes.includes(mode))mode='auto';
+ const apply=()=>{const dark=mode==='dark'||(mode==='auto'&&mq&&mq.matches);document.documentElement.dataset.theme=dark?'dark':'light';btn.textContent='Theme: '+label[mode];};
+ btn.addEventListener('click',()=>{mode=modes[(modes.indexOf(mode)+1)%3];try{localStorage.setItem('af-theme',mode);}catch(e){}apply();});
+ if(mq&&mq.addEventListener)mq.addEventListener('change',apply);apply();})();
