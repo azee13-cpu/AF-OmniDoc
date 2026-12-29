@@ -160,11 +160,11 @@ async function layoutPagesForPdf(r){
 }
 function makeLayoutDocx(pages){
   const tw=pt=>Math.round(pt*20),emu=pt=>Math.round(pt*12700);
-  const fam=f=>{if(f.family&&!/^(Helvetica|Times|Courier|Symbol|Zapf)/i.test(f.family))return f.family;return f.mono?'Courier New':f.serif?'Times New Roman':'Arial';};
+  const fam=f=>{if(f.family&&!/^(Helvetica|Times|Courier|Symbol|Zapf)/i.test(f.family))return f.family.replace(/^[A-Za-z0-9]{6}\+/,'');return f.mono?'Courier New':f.serif?'Times New Roman':'Arial';};
   const media={};let body='';
   pages.forEach((pg,pi)=>{
     const last=pi===pages.length-1;
-    const sect=`<w:sectPr>${last?'':'<w:type w:val="nextPage"/>'}<w:pgSz w:w="${tw(pg.w)}" w:h="${tw(pg.h)}"/><w:pgMar w:top="${pg.kind==='layout'?0:1134}" w:right="${pg.kind==='layout'?0:1134}" w:bottom="${pg.kind==='layout'?0:1134}" w:left="${pg.kind==='layout'?0:1134}" w:header="0" w:footer="0" w:gutter="0"/></w:sectPr>`;
+    const sect=`<w:sectPr>${last?'':'<w:type w:val="nextPage"/>'}<w:pgSz w:w="${tw(pg.w)}" w:h="${tw(pg.h)}"/><w:pgMar w:top="1134" w:right="1134" w:bottom="1134" w:left="1134" w:header="0" w:footer="0" w:gutter="0"/></w:sectPr>`;
     let pBody='';
     if(pg.kind==='flow'){pBody=pg.paras.map(p=>`<w:p><w:r><w:t xml:space="preserve">${xmlEsc(p)}</w:t></w:r></w:p>`).join('');}
     else{
@@ -179,6 +179,7 @@ function makeLayoutDocx(pages){
         pBody+=`<w:p><w:pPr><w:framePr w:w="${tw(width)}" w:h="${tw(lh)}" w:hRule="exact" w:wrap="around" w:hAnchor="page" w:vAnchor="page" w:x="${tw(vx)}" w:y="${tw(Math.max(0,top))}"/><w:spacing w:before="0" w:after="0" w:line="${tw(lh)}" w:lineRule="exact"/><w:ind w:left="0" w:right="0"/></w:pPr>${runs}</w:p>`;
       }
     }
+    if(pg.kind!=='flow')pBody+='<w:p><w:pPr><w:spacing w:before="0" w:after="0"/></w:pPr></w:p>';
     body+=last?pBody+sect:pBody+`<w:p><w:pPr>${sect}</w:pPr></w:p>`;
   });
   const NS='xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing"';

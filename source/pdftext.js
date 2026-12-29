@@ -2,7 +2,7 @@
 // ---- 1. Find the lines of text on a page (pdf.js) ----
 const _fontInfoCache=new WeakMap();
 function cleanFontFamily(raw){
-  let n=String(raw||'').replace(/^[A-Z]{6}\+/,'').split(/[-,]/)[0].replace(/(PS)?MT$/,'').replace(/PS$/,'');
+  let n=String(raw||'').replace(/^[A-Za-z0-9]{6}\+/,'').split(/[-,]/)[0].replace(/(PS)?MT$/,'').replace(/PS$/,'');
   n=n.replace(/(Bold|Italic|Oblique|Regular|Roman|Light|Medium|Semibold|SemiBold|Black|Heavy|Book|Demi)+$/,'')||n;
   return n.replace(/([a-z])([A-Z])/g,'$1 $2').trim();
 }
